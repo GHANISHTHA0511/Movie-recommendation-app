@@ -1,1 +1,39 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary: #e50914;
+  --bg-dark: #141414;
+  --bg-card: #1f1f1f;
+  --text-main: #ffffff;
+  --text-muted: #b3b3b3;
+  --font-family: 'Inter', sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.skeleton {
+  background: #2f2f2f;
+  background-image: linear-gradient(to right, #2f2f2f 0%, #3f3f3f 20%, #2f2f2f 40%, #2f2f2f 100%);
+  background-repeat: no-repeat;
+  background-size: 800px 100%;
+  animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -468px 0;
+  }
+  100% {
+    background-position: 468px 0;
+  }
+}
