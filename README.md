@@ -1,30 +1,55 @@
 
-# MovieRecommendation
+# Movie Explorer Dashboard 🎬
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 15.1.2.
+Hi there! This is my submission for the Frontend Developer assignment. It's a responsive movie discovery app built with *Angular 15* that mimics the feel of a modern streaming platform.
 
-## Development server
+## 🚀 Setup & Installation
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+I built this using *Node 14* compatibility as requested.
 
-## Code scaffolding
+1.  *Clone the repository* (if you haven't already):
+    bash
+    git clone <your-repo-url-here>
+    cd movie-dashboard
+    
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+2.  *Install dependencies:*
+    bash
+    npm install
+    
 
-## Build
+3.  *Run the application:*
+    bash
+    npm start
+    
+    The app will open automatically at http://localhost:4200.
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## 🛠 Architecture & Tech Stack
 
-## Running unit tests
+I chose *Angular 15* for this project to utilize *Standalone Components*. This allowed me to keep the architecture flat and modular without the heavy boilerplate of NgModules for every single feature.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+* *Framework:* Angular 15
+* *Data Source:* [TMDB API](https://www.themoviedb.org/documentation/api) (The Movie Database)
+* *Styling:* SCSS (Custom Dark Theme, CSS Grid)
+* *State Management:* RxJS (BehaviorSubject)
 
-## Running end-to-end tests
+## 💡 Key Design Decisions
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+### 1. State Management (RxJS vs. NgRx)
+I considered using NgRx, but for a scope of this size, it felt like over-engineering. Instead, I implemented a lightweight MovieStateService using BehaviorSubject.
+* [cite_start]*Why?* This meets the requirement to "maintain consistent state"[cite: 48]. If you search for "Action" movies, scroll down, click a movie details page, and then hit "Back", the app remembers your search query and exactly where you were scrolled to.
 
-## Further help
+### 2. "Netflix-Style" UI (Custom CSS)
+The requirements mentioned that pixel-perfect styling wasn't mandatory, but I wanted the UX to feel polished.
+* I used *CSS Grid* for the movie list because it handles responsiveness much better than Flexbox when dealing with dynamic card widths.
+* I implemented *Skeleton Loaders* (shimmer effects) instead of simple spinners to make the data fetching feel smoother.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+### 3. Architecture
+I separated the code into core (services, singleton logic) and features (visual components). [cite_start]This makes the codebase scalable—if we added a "User Profile" or "Watchlist" later, it would slot right in without refactoring the whole app[cite: 54].
 
-# Movie-recommendation-app
+## ⚠️ Known Limitations & Assumptions
+
+* *API Key:* The TMDB API key is currently hardcoded in environment.ts for the sake of this demo. In a real production app, I would proxy these requests through a backend to keep the key secure.
+* *Infinite Scroll:* The infinite scroll triggers based on the window height. On extremely large 4k monitors where the initial load doesn't create a scrollbar, the "next page" trigger might not fire immediately.
+* *Related Movies:* I'm using the TMDB similar endpoint. For some obscure or very new movies, this API returns an empty list, so the "More Like This" section might occasionally be empty.
+
